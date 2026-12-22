@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<title>לוח השנה של התיכון</title>
+<meta name="description" content="לוח המבחנים, הפעילויות והחגים של התיכון, לפי יום ולפי כיתה.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17121f);--ink:light-dark(#211a2b,#f1ecf7);--mute:light-dark(#645c70,#b3a9c1);--line:light-dark(#e6e1ec,#352c42);--top:light-dark(#53308c,#382160);--pick:light-dark(#53308c,#c4a6f5);--onpick:light-dark(#fff,#1c1230);--side:light-dark(#f5f1fa,#211a2d);
+--m:var(--pick);--mb:var(--side);--p:light-dark(#57515f,#c3bccb);--pb:light-dark(#efedf1,#302a38);--h:light-dark(#7a5200,#f3c868);--hb:light-dark(#fff0c9,#443410)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid var(--pick);outline-offset:2px}
+.w{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+.m{--c:var(--m);--b:var(--mb)}.p{--c:var(--p);--b:var(--pb)}.h{--c:var(--h);--b:var(--hb)}
+.tn{--c:light-dark(#7a4a1e,#e0b088)}.mt{--c:light-dark(#1d4fb8,#9dbcff)}.sf{--c:light-dark(#a3206f,#f7a0d3)}.ez{--c:light-dark(#5b34b0,#c4adff)}.hi{--c:light-dark(#a83216,#ffa98f)}.en{--c:light-dark(#0b6673,#7fd6e0)}.ag{--c:light-dark(#2c6b22,#98d68b)}.ls{--c:light-dark(#5c5f00,#d3d777)}.tk{--c:light-dark(#b3264b,#ff9db3)}.tn,.mt,.sf,.ez,.hi,.en,.ag,.ls,.tk{--b:color-mix(in srgb,var(--c) 14%,var(--bg))}
+.ic{width:16px;height:16px;fill:none;stroke:var(--c);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--top);color:#fff;padding-block:18px}
+header .w{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justify-content:space-between}
+h1{font-size:clamp(22px,3vw,30px);font-weight:600;line-height:1.1}
+#cls{display:flex;gap:4px;flex:0 1 520px}
+#cls button{flex:1;padding:0 4px;border-radius:10px;background:#ffffff1f;white-space:nowrap}
+#cls [aria-pressed=false]:hover{background:#ffffff38}
+#cls [aria-pressed=true]{background:#fff;color:#53308c;font-weight:600}
+header :focus-visible{outline-color:#fff}
+</style>
+<header><div class="w"><h1>לוח השנה של התיכון</h1><div id="cls" role="group" aria-label="בחירת כיתה"></div></div></header>
+<style>
+main{display:grid;grid-template-columns:minmax(0,1fr);gap:20px 28px;padding-block:16px 32px}
+@media(min-width:960px){main{grid-template-columns:minmax(0,1fr) 340px}}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-bottom:8px}
+.bar h2{font-size:24px;font-weight:600;line-height:1.1;min-width:7.2em;text-align:center}
+.ar{width:44px;border-radius:50%;display:grid;place-items:center}.ar:hover,#now:hover{background:var(--side)}.ar:disabled{opacity:.25;cursor:default}
+#now{padding:0 14px;border-radius:10px;color:var(--pick);font-weight:500}
+#typ{display:flex;gap:6px;margin-inline-start:auto}
+#typ button{display:flex;align-items:center;gap:7px;padding:0 10px;border-radius:10px;font-size:15px}
+#typ button:hover{background:var(--side)}
+#typ i{width:18px;height:18px;border-radius:5px;border:2px solid var(--c);display:grid;place-items:center}
+#typ [aria-pressed=true] i{background:var(--c)}
+#typ [aria-pressed=true] i::after{content:"";width:4px;height:8px;border:solid var(--bg);border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
+#typ [aria-pressed=false]{color:var(--mute)}
+.g{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) repeat(2,minmax(0,.78fr))}
+#dow{color:var(--mute);font-size:14px;text-align:center;padding-bottom:4px}
+#grid{gap:4px}
+#grid button{min-height:96px;padding:5px;border-radius:10px;border:1px solid var(--line);display:flex;flex-direction:column;gap:3px;text-align:start;align-items:stretch}
+#grid button:hover{border-color:var(--pick)}
+#grid .off{background:var(--hb);border-color:transparent}
+#grid .past{opacity:.78}
+#grid [aria-pressed=true]{outline:3px solid var(--pick);outline-offset:-2px;opacity:1}
+#grid b{font-weight:500;font-size:15px;line-height:24px;min-width:24px;align-self:flex-start;text-align:center}
+#grid .today b{background:var(--pick);color:var(--onpick);border-radius:12px;padding-inline:5px}
+.e{background:var(--b);color:var(--c);border-radius:6px;padding:2px 6px;font-size:13px;line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:anywhere}
+.e .ic{width:14px;height:14px;vertical-align:-2px;margin-inline-end:4px}
+.off .e.h{background:none;padding-inline:2px}
+.more{font-size:13px;color:var(--mute);padding-inline:4px}
+.more u{text-decoration:none}#key{display:none;flex-wrap:wrap;gap:4px 14px;margin-top:10px;font-size:14px}#key li{display:flex;gap:5px;align-items:center;color:var(--c)}
+@media(max-width:619px){
+#grid button{min-height:50px;padding:3px;align-items:center;gap:3px}#grid b{align-self:center}
+#grid span{display:flex;gap:2px;flex-wrap:wrap;justify-content:center;align-items:center}.e{width:9px;height:9px;padding:0;border-radius:3px;background:var(--c);font-size:0;display:block}.off .e.h{background:var(--c)}.e:has(.ic){background:none;width:16px;height:16px}.e .ic{width:16px;height:16px;margin:0;display:block}.more{padding:0;line-height:16px}.more u{display:none}.more::before{content:"+"}#key{display:flex}
+.g{grid-template-columns:repeat(7,minmax(0,1fr))}#typ{margin:0;width:100%;justify-content:space-between}#typ button{padding:0 4px}.bar h2{font-size:21px;flex:1;min-width:0}}
+@media(min-width:620px){#grid span{display:contents}}
+aside{background:var(--side);border-radius:16px;padding:20px;align-self:start}
+#rel{color:var(--mute)}#day h2{font-size:23px;font-weight:600;line-height:1.2;margin-bottom:14px}
+#day li{background:var(--b);border-radius:12px;padding:12px 14px;margin-bottom:8px}
+#day small{font-size:14px;color:var(--c);font-weight:500}
+#day li{display:grid;grid-template-columns:minmax(0,1fr) auto}#day li>*{grid-column:1}#day li .ic{grid-column:2;grid-row:1/3;width:34px;height:34px;stroke-width:1.7}
+#day h3{font-size:18px;font-weight:600;line-height:1.3}
+.who{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}.who b{background:var(--bg);border-radius:7px;padding:1px 9px;font-size:15px;font-weight:500}
+.n{font-size:14px;color:var(--mute);margin-top:7px}.none{color:var(--mute)}
+#nx{border-top:1px solid var(--line);margin-top:18px;padding-top:14px}#nx h3{font-size:16px;font-weight:600}
+#nx button{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 10px;align-items:center;text-align:start;padding:6px 4px;border-radius:8px}
+#nx button:hover{background:var(--bg)}#nx i{width:9px;height:9px;margin-inline:4px 5px;border-radius:3px;background:var(--c)}#nx .ic{width:18px;height:18px}#nx small{grid-column:2;color:var(--mute);font-size:14px}#nx span{line-height:1.3}
+#ref{color:var(--pick);font-weight:500;padding:0 10px;border-radius:8px}#ref:hover{background:var(--side)}
+footer{color:var(--mute);font-size:14px;padding-bottom:28px}
+</style>
+<main class="w"><section aria-label="לוח חודשי"><div class="bar">
+<button class="ar" id="prev" aria-label="החודש הקודם"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M8 4l6 6-6 6"/></svg></button>
+<h2 id="mon" aria-live="polite"></h2>
+<button class="ar" id="next" aria-label="החודש הבא"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 4l-6 6 6 6"/></svg></button>
+<button id="now">היום</button><div id="typ" role="group" aria-label="מה להציג"></div></div>
+<div class="g" id="dow" aria-hidden="true"></div><div class="g" id="grid"></div><ul id="key" aria-label="המקצועות החודש"></ul></section>
+<aside><div id="day" aria-live="polite"></div><div id="nx"></div></aside></main>
+<footer class="w"><span id="st" role="status">טוען את הלוח…</span> <button id="ref">רענון</button></footer>
+<script src="config.js"></script>
+<script>{
+// הנתונים מגיעים מהגיליון דרך הסקריפט של גוגל (config.js). events.json הוא עותק גיבוי.
+// אירוע: [תאריך, סוג (m מבחן, p פעילות, h חג), שם, כיתות, הערה, יום חופש]
+const T='כללי';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const G={'י':['י1','י2','י3'],'יא':['יא1','יא2'],'יב':['יב']},NM={m:'מבחן',p:'פעילות',h:'חג ומועד'};
+// מקצוע: [מזהה, מילת זיהוי, ציור האייקון]
+const SUB=[['tn','תנ״ך','M7 4h11a2 2 0 0 1 2 2v2h-4M7 4a2 2 0 0 0-2 2v11M16 6v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1h9v1a2 2 0 0 0 2 2M9 9h4M9 13h4'],['mt','מתמטיקה','M4 7h6M7 4v6M14 7h6M5 15l4 4M9 15l-4 4M14 17h6M17 14v.01M17 20v.01'],['sf','ספרות','M12 6c-2-2-5-2-9-2v14c4 0 7 0 9 2 2-2 5-2 9-2V4c-4 0-7 0-9 2zM12 6v14'],['ez','אזרחות','M3 9l9-6 9 6zM5 9v9M10 9v9M14 9v9M19 9v9M3 21h18'],['hi','היסטוריה','M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9'],['en','אנגלית','M2 18L7 5l5 13M4 13h6M21 11v7M21 14.500a3 3.500 0 1 1-6 0 3 3.500 0 1 1 6 0'],['ag','חקלאות','M12 21v-9M12 12c0-5-3-7-9-7 0 5 3 7 9 7zM12 15c0-4 3-6 9-6 0 4-3 6-9 6z'],['ls','לשון','M4 4h16v12h-9l-5 5v-5H4zM8 8h8M8 12h5'],['tk','תקשורת','M3 10v4h4l9 5V5l-9 5zM20 9v6M7 14l1 6h3l-1-4']];
+const ico=k=>{const x=SUB.find(x=>x[0]===k);return x?`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${x[2]}"/></svg>`:''};
+let EV=[];
+const load=raw=>{EV=raw.filter(e=>Array.isArray(e)&&/^\d{4}-\d\d-\d\d$/.test(e[0])&&'mph'.includes(e[1])).map(e=>[e[0],e[1],esc(e[2]),esc(e[3]||T),esc(e[4]),e[5]]).map(([d,t,n,c,x,off])=>{const a=c.split(' ');return{d,t,n,x,off,k:t==='m'?(SUB.find(x=>n.includes(x[1]))||[t])[0]:t,who:a,all:c===T,in:a.flatMap(k=>G[k]||[k])}})};
+const CL=['כולם','י1','י2','י3','יא1','יא2','יב'],MN=['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'],DN=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
+const $=i=>document.getElementById(i),iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),D=s=>{const[y,m,d]=s.split('-');return new Date(y,m-1,d)};
+const FIRST=D('2026-09-01'),LAST=D('2027-08-31');
+const today=()=>iso(new Date()),clamp=s=>s<iso(FIRST)?iso(FIRST):s>iso(LAST)?iso(LAST):s;
+let S={c:'כולם',t:{m:1,p:1,h:1}},sel=clamp(today()),mo=D(sel);mo.setDate(1);
+try{const o=JSON.parse(localStorage.getItem('luach'));if(o&&CL.includes(o.c)&&o.t)S=o}catch{}
+const save=()=>{try{localStorage.setItem('luach',JSON.stringify(S))}catch{}};
+const show=e=>S.t[e.t]&&(S.c==='כולם'||e.all||e.in.includes(S.c));
+const ord={h:0,m:1,p:2},on=d=>EV.filter(e=>e.d===d&&show(e)).sort((a,b)=>ord[a.t]-ord[b.t]);
+const gr=k=>k==='י'?'שכבת י׳':k==='יא'?'שכבת יא׳':k==='יב'?'כיתה יב׳':k===T?'כללי':'כיתה '+k;
+const sh=k=>/^(י|יא|יב)$/.test(k)?k+'׳':k;
+const tag=e=>e.all?'':e.who.map(sh).join(', ');
+const dl=s=>{const d=D(s);return'יום '+DN[d.getDay()]+', '+d.getDate()+' ב'+MN[d.getMonth()]};
+const day=s=>dl(s).replace('יום שבת','שבת');
+const rel=s=>{const n=Math.round((D(s)-D(today()))/864e5);return n===0?'היום':n===1?'מחר':n===2?'מחרתיים':n===-1?'אתמול':n>0?`בעוד ${n} ימים`:`לפני ${-n} ימים`};
+function draw(){
+ $('cls').innerHTML=CL.map(c=>`<button data-c="${c}" aria-pressed="${c===S.c}">${c==='יב'?'יב׳':c}</button>`).join('');
+ $('typ').innerHTML=[['m','מבחנים'],['p','פעילויות'],['h','חגים']].map(([k,n])=>`<button class="${k}" data-t="${k}" aria-pressed="${!!S.t[k]}"><i></i>${n}</button>`).join('');
+ $('mon').textContent=MN[mo.getMonth()]+' '+mo.getFullYear();
+ $('prev').disabled=mo<=FIRST;$('next').disabled=mo.getFullYear()===2027&&mo.getMonth()===7;
+ const n=new Date(mo.getFullYear(),mo.getMonth()+1,0).getDate(),td=today();
+ let h='<div></div>'.repeat(mo.getDay());
+ for(let i=1;i<=n;i++){const s=iso(new Date(mo.getFullYear(),mo.getMonth(),i)),L=on(s),k=L.length>3?2:3;
+  h+=`<button data-d="${s}" aria-pressed="${s===sel}" class="${L.some(e=>e.off)?'off ':''}${s===td?'today ':''}${s<td?'past':''}" aria-label="${day(s)}. ${L.length?L.map(e=>(e.t==='m'?'מבחן ':'')+e.n+' '+tag(e)).join('; '):'אין אירועים'}"><b>${i}</b><span>${L.map((e,j)=>`<em class="e ${e.k}" style="font-style:normal${j>=k?';display:none':''}">${ico(e.k)}${e.n}${tag(e)&&S.c==='כולם'?' ·\u00a0'+tag(e).replace(/ /g,'\u00a0'):''}</em>`).join('')}${L.length>k?`<em class="more" style="font-style:normal"><u>ועוד </u>${L.length-k}</em>`:''}</span></button>`}
+ $('grid').innerHTML=h;
+ const mk=new Set(EV.filter(e=>e.d.startsWith(iso(mo).slice(0,7))&&show(e)).map(e=>e.k));$('key').innerHTML=SUB.filter(x=>mk.has(x[0])).map(x=>`<li class="${x[0]}">${ico(x[0])}${x[1]}</li>`).join('');
+ const L=on(sel);
+ $('day').innerHTML=`<p id="rel">${rel(sel)}</p><h2>${day(sel)}</h2>`+(L.length?'<ul>'+L.map(e=>`<li class="${e.k}">${ico(e.k)}<small>${NM[e.t]}</small><h3>${e.n}</h3>${e.t==='h'?'':`<div class="who">${e.who.map(k=>`<b>${gr(k)}</b>`).join('')}</div>`}${e.x?`<p class="n">${e.x}</p>`:''}</li>`).join('')+'</ul>':'<p class="none">אין אירועים ביום הזה.</p>');
+ const seen=new Set(L.filter(e=>e.off).map(e=>e.n)),N=[];
+ for(const e of EV.filter(e=>e.d>sel&&show(e)).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:ord[a.t]-ord[b.t])){if(e.off){if(seen.has(e.n))continue;seen.add(e.n)}N.push(e);if(N.length===4)break}
+ $('nx').innerHTML='<h3>מה בהמשך</h3>'+(N.length?N.map(e=>`<button class="${e.k}" data-d="${e.d}">${ico(e.k)||'<i></i>'}<span>${e.t==='m'?'מבחן: ':''}${e.n}${tag(e)?' · '+tag(e):''}</span><small>${day(e.d)}</small></button>`).join(''):'<p class="none">אין עוד אירועים השנה.</p>');
+}
+const go=s=>{sel=s;mo=D(s);mo.setDate(1);draw()};
+const step=k=>{mo.setMonth(mo.getMonth()+k);const t=D(today());sel=t.getMonth()===mo.getMonth()&&t.getFullYear()===mo.getFullYear()?today():(EV.filter(e=>e.d.startsWith(iso(mo).slice(0,7))&&show(e)).map(e=>e.d).sort()[0]||iso(mo));draw()};
+document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const{c,t,d}=b.dataset;let q;
+ if(c){S.c=c;save();draw();q=`[data-c="${c}"]`}else if(t){S.t[t]=S.t[t]?0:1;save();draw();q=`[data-t="${t}"]`}else if(d){go(d);q=`#grid [data-d="${d}"]`}
+ else if(b.id==='prev')step(-1);else if(b.id==='next')step(1);else if(b.id==='now')go(clamp(today()));
+ if(q)document.querySelector(q)?.focus({preventScroll:true})});
+$('dow').innerHTML=['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳'].map(x=>`<div>${x}</div>`).join('');
+
+const API=(self.SHEET_API||'').trim(),when=t=>new Date(t).toLocaleString('he-IL',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'});
+let cur='',busy=0;
+const use=o=>{const j=JSON.stringify(o.events);if(j===cur)return;cur=j;load(o.events);draw()};
+const get=async(u,ms)=>{const r=await fetch(u,{cache:'no-store',signal:AbortSignal.timeout(ms)}),o=await r.json();if(!Array.isArray(o.events)||!o.events.length)throw 0;return o};
+const say=t=>{$('st').textContent=t};
+let shown=null;
+async function sync(){
+ if(!API||busy)return;busy=1;
+ try{const o=await get(API,30000);shown=o;use(o);say('מסונכרן עם הגיליון. שינוי אחרון: '+when(o.updated)+'.');try{localStorage.setItem('luach-data',JSON.stringify(o))}catch{}}
+ catch{say(shown?'אין כרגע חיבור לגיליון. מוצג העותק מ־'+when(shown.updated)+'.':'לא הצלחנו לטעון את הלוח. נסו לרענן.')}
+ busy=0}
+$('ref').onclick=()=>{if(!API)return location.reload();say('בודק עדכונים…');sync()};
+draw();
+(async()=>{let a,b;try{a=JSON.parse(localStorage.getItem('luach-data'))}catch{}
+ try{b=await get('events.json',10000)}catch{}
+ shown=[a,b].filter(o=>o&&Array.isArray(o.events)).sort((x,y)=>x.updated<y.updated?1:-1)[0]||null;
+ if(shown){use(shown);say('נכון ל־'+when(shown.updated)+'.')}else if(!API)say('לא הצלחנו לטעון את הלוח.');
+ sync();setInterval(()=>document.hidden||sync(),5*60e3);document.addEventListener('visibilitychange',()=>document.hidden||sync())})();
+}</script></body></html>
