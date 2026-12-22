@@ -1,6 +1,6 @@
 /**
- * קורא את לוח הגאנט (קובץ xlsx בגוגל דרייב) ומחזיר לאתר רשימת אירועים נקייה.
- * הגיליון עצמו נשאר פרטי. רק מה שהפונקציה parseSheet מחזירה גלוי לציבור.
+ * קורא את לוח הגאנט (קובץ xlsx בגוגל דרייב) ישירות מהדפדפן ומחזיר רשימת אירועים.
+ * הקובץ חייב להיות משותף לכל מי שיש לו קישור (צפייה מספיקה).
  */
 const FILE_ID = '1qPLdAFbH7BJun532jFCaNNl-kAagYJd1';
 const START_YEAR = 2026; // השנה שבה מתחיל ספטמבר
@@ -8,26 +8,33 @@ const START_YEAR = 2026; // השנה שבה מתחיל ספטמבר
 // תא שמכיל אחת מהמילים האלה לא יופיע באתר
 const HIDE = /פנימי|מתחתנ|הגשת תעודות/;
 
-function doGet() {
-  let out;
-  try {
-    const file = DriveApp.getFileById(FILE_ID);
-    const stamp = file.getLastUpdated().toISOString();
-    const cache = CacheService.getScriptCache();
-    out = cache.get('v1' + stamp);
-    if (!out) {
-      const parts = {};
-      Utilities.unzip(file.getBlob().setContentType('application/zip')).forEach(b => {
-        if (/sharedStrings\.xml$|worksheets\/sheet1\.xml$/.test(b.getName())) parts[b.getName().split('/').pop()] = b.getDataAsString('UTF-8');
-      });
-      out = JSON.stringify({ updated: stamp, events: parseSheet(parts['sheet1.xml'], parts['sharedStrings.xml']) });
-      cache.put('v1' + stamp, out, 21600);
+async function readSheet() {
+  const r = await fetch('https://docs.google.com/spreadsheets/d/' + FILE_ID + '/export?format=xlsx', { credentials: 'omit', cache: 'no-store', signal: AbortSignal.timeout(30000) });
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  const buf = await r.arrayBuffer();
+  const [sheet, strings] = await Promise.all([unzip(buf, 'xl/worksheets/sheet1.xml'), unzip(buf, 'xl/sharedStrings.xml')]);
+  const events = parseSheet(sheet, strings);
+  if (!events.some(e => e[1] !== 'h')) throw new Error('no events'); // מבנה לא מוכר: עדיף העותק הקודם
+  return { updated: new Date().toISOString(), events };
+}
+
+// מחלץ קובץ אחד מתוך ה-xlsx (שהוא קובץ zip)
+async function unzip(buf, name) {
+  const v = new DataView(buf), td = new TextDecoder();
+  let e = buf.byteLength - 22;
+  while (e >= 0 && v.getUint32(e, true) !== 0x06054b50) e--;
+  if (e < 0) throw new Error('not a zip');
+  let p = v.getUint32(e + 16, true);
+  for (let n = v.getUint16(e + 10, true); n--;) {
+    const len = v.getUint16(p + 28, true);
+    if (td.decode(new Uint8Array(buf, p + 46, len)) === name) {
+      const at = v.getUint32(p + 42, true), start = at + 30 + v.getUint16(at + 26, true) + v.getUint16(at + 28, true);
+      const data = new Blob([new Uint8Array(buf, start, v.getUint32(p + 20, true))]);
+      return v.getUint16(p + 10, true) ? new Response(data.stream().pipeThrough(new DecompressionStream('deflate-raw'))).text() : data.text();
     }
-  } catch (err) {
-    console.error(err);
-    out = JSON.stringify({ error: 'לא ניתן לקרוא את הגיליון' });
+    p += 46 + len + v.getUint16(p + 30, true) + v.getUint16(p + 32, true);
   }
-  return ContentService.createTextOutput(out).setMimeType(ContentService.MimeType.JSON);
+  throw new Error('missing ' + name);
 }
 
 // ---------- פענוח ----------

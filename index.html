@@ -86,9 +86,9 @@ footer{color:var(--mute);font-size:14px;padding-bottom:28px}
 <div class="g" id="dow" aria-hidden="true"></div><div class="g" id="grid"></div><ul id="key" aria-label="המקצועות החודש"></ul></section>
 <aside><div id="day" aria-live="polite"></div><div id="nx"></div></aside></main>
 <footer class="w"><span id="st" role="status">טוען את הלוח…</span> <button id="ref">רענון</button></footer>
-<script src="config.js"></script>
+<script src="sheet.js"></script>
 <script>{
-// הנתונים מגיעים מהגיליון דרך הסקריפט של גוגל (config.js). events.json הוא עותק גיבוי.
+// הנתונים נקראים ישירות מהגיליון (sheet.js). events.json הוא עותק גיבוי.
 // אירוע: [תאריך, סוג (m מבחן, p פעילות, h חג), שם, כיתות, הערה, יום חופש]
 const T='כללי';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -138,22 +138,22 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b
  if(q)document.querySelector(q)?.focus({preventScroll:true})});
 $('dow').innerHTML=['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳'].map(x=>`<div>${x}</div>`).join('');
 
-const API=(self.SHEET_API||'').trim(),when=t=>new Date(t).toLocaleString('he-IL',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'});
+const when=t=>new Date(t).toLocaleString('he-IL',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'});
 let cur='',busy=0;
 const use=o=>{const j=JSON.stringify(o.events);if(j===cur)return;cur=j;load(o.events);draw()};
 const get=async(u,ms)=>{const r=await fetch(u,{cache:'no-store',signal:AbortSignal.timeout(ms)}),o=await r.json();if(!Array.isArray(o.events)||!o.events.length)throw 0;return o};
 const say=t=>{$('st').textContent=t};
 let shown=null;
 async function sync(){
- if(!API||busy)return;busy=1;
- try{const o=await get(API,30000);shown=o;use(o);say('מסונכרן עם הגיליון. שינוי אחרון: '+when(o.updated)+'.');try{localStorage.setItem('luach-data',JSON.stringify(o))}catch{}}
+ if(busy)return;busy=1;
+ try{const o=await readSheet();shown=o;use(o);say('מסונכרן עם הגיליון. נבדק לאחרונה: '+when(o.updated)+'.');try{localStorage.setItem('luach-data',JSON.stringify(o))}catch{}}
  catch{say(shown?'אין כרגע חיבור לגיליון. מוצג העותק מ־'+when(shown.updated)+'.':'לא הצלחנו לטעון את הלוח. נסו לרענן.')}
  busy=0}
-$('ref').onclick=()=>{if(!API)return location.reload();say('בודק עדכונים…');sync()};
+$('ref').onclick=()=>{say('בודק עדכונים…');sync()};
 draw();
 (async()=>{let a,b;try{a=JSON.parse(localStorage.getItem('luach-data'))}catch{}
  try{b=await get('events.json',10000)}catch{}
  shown=[a,b].filter(o=>o&&Array.isArray(o.events)).sort((x,y)=>x.updated<y.updated?1:-1)[0]||null;
- if(shown){use(shown);say('נכון ל־'+when(shown.updated)+'.')}else if(!API)say('לא הצלחנו לטעון את הלוח.');
+ if(shown){use(shown);say('נכון ל־'+when(shown.updated)+'.')}
  sync();setInterval(()=>document.hidden||sync(),5*60e3);document.addEventListener('visibilitychange',()=>document.hidden||sync())})();
 }</script></body></html>
